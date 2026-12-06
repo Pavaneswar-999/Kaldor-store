@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-paper: #F7F5F0;
+  --color-surface: #EFECE5;
+  --color-white: #FFFFFF;
+  --color-ink: #151413;
+  --color-mid: #66615B;
+  --color-dim: #9E978E;
+  --color-line: #DFDAD0;
+  --color-cedar: #9E5A38;
+  --color-pine: #253831;
+  --color-admin-rail: #111110;
+  --color-admin-canvas: #F9F8F5;
+
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --paper: #F7F5F0;
+  --surface: #EFECE5;
+  --white: #FFFFFF;
+  --ink: #151413;
+  --mid: #66615B;
+  --dim: #9E978E;
+  --line: #DFDAD0;
+  --cedar: #9E5A38;
+  --pine: #253831;
+  --u: min(calc(100vw / 1600), calc(100vh / 900));
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-size: clamp(1rem, 1.04vw, 1.0625rem);
+    line-height: 1.55;
+  }
+
+  ::selection {
+    background-color: #151413;
+    color: #F7F5F0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9E5A38;
+    outline-offset: 2px;
+  }
+}
+
+/* Slim bespoke architectural scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dim);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mid);
+}
+
+/* Typographic utility helpers */
+.font-display-wide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 118;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ticket-notched corner cutout (pure CSS radial mask) */
+.ticket-notched {
+  --notch: 6px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* Perforated top/bottom thermal receipt edge */
+.receipt-perforated {
+  position: relative;
+}
+.receipt-perforated::before,
+.receipt-perforated::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-repeat: repeat-x;
+  background-size: 14px 8px;
+  pointer-events: none;
+}
+.receipt-perforated::before {
+  top: -8px;
+  background-image: radial-gradient(circle at 7px 0, transparent 4.5px, #FFFFFF 5px);
+}
+.receipt-perforated::after {
+  bottom: -8px;
+  background-image: radial-gradient(circle at 7px 8px, transparent 4.5px, #FFFFFF 5px);
+}
+
+/* Cutout blending + radial shoe floor shadow */
+.cutout-multiply {
+  mix-blend-mode: multiply;
+}
+
+.floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(21, 20, 19, 0.22) 0%, rgba(21, 20, 19, 0.06) 48%, transparent 72%);
+}
+
+/* Spec Marquee */
+@keyframes kaldor-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-spec-marquee {
+  display: flex;
+  width: max-content;
+  animation: kaldor-marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spec-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Footer Takeover Curtain Reveal */
+.kaldor-main-curtain {
+  position: relative;
+  z-index: 10;
+  background-color: var(--paper);
+}
+
+.kaldor-footer-takeover {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .kaldor-footer-takeover {
+    position: relative;
+    z-index: 10;
+  }
+}
